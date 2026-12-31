@@ -1,3 +1,25 @@
 p {
     color: blue;
 }
+
+body {
+    /* display header , main and footer row by row */
+    display: flex;
+    flex-direction: column;
+    /* let body content eat up the space of entire screen */
+    min-height: 100dvh;
+    margin: 0; /* to remove the default margin */
+}
+
+header {
+    background-color: yellow;
+}
+
+main {
+    background-color: gray;
+    flex-grow: 1; /* to grow to eat up the remaining space */
+}
+
+footer {
+    background-color: yellow;
+}
