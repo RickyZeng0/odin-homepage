@@ -33,6 +33,21 @@ header::after {
     clip-path: polygon( 0 0 , 100% 0 , 100% 30% , 0 70%); /* 4 point, x1 y1 , x2 y2 */
 }
 
+.about-me-image-container {
+    position: relative; /* for the div child to locate its position within it */
+}
+
+.about-me-image-container div {
+    position: absolute;
+    bottom: 2%;
+    /* stretch the div to have width of the image and then center the text*/
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 40px;
+    color: white;
+}
+
 .about-me-image {
     max-width: 350px;
     object-fit: cover;
