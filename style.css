@@ -11,8 +11,25 @@ body {
     margin: 0; /* to remove the default margin */
 }
 
+header, main, footer {
+    padding-left: 2%; /* align the text starting position */
+}
+
 header {
-    background-color: yellow;
+    background-color: white;
+    position: relative; /* so the after child treat header as closest positioned ancestor , otherwise it is the whole viewpoint*/
+    isolation: isolate; /* create an stacking context , so after child compare within it but not the viewpoint*/
+}
+
+/* child for decoration , otherwise clip both the background and text */
+header::after { 
+    /* 4-vertex trapezoid */
+    content: ""; /* empty content to make it exist */
+    position: absolute; /* so it don't take space */
+    inset : 0; /* shorthand for top right bottom left , with width,heigth auto to give it size */
+    z-index: -1; /* above header but below the text */
+    background-color: rgb(3, 149, 207);
+    clip-path: polygon( 0 0 , 100% 0 , 100% 30% , 0 70%); /* 4 point, x1 y1 , x2 y2 */
 }
 
 main {
