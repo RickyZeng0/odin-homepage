@@ -1,6 +1,3 @@
-p {
-    color: blue;
-}
 
 body {
     /* display header , main and footer row by row */
@@ -12,13 +9,17 @@ body {
 }
 
 header, main, footer {
-    padding-left: 2%; /* align the text starting position */
+    padding: 4%; /* align the text starting position */
 }
 
 header {
+    /* background */
     background-color: white;
     position: relative; /* so the after child treat header as closest positioned ancestor , otherwise it is the whole viewpoint*/
     isolation: isolate; /* create an stacking context , so after child compare within it but not the viewpoint*/
+    /* layout */
+    display: flex;
+    align-items: center;
 }
 
 /* child for decoration , otherwise clip both the background and text */
@@ -30,6 +31,34 @@ header::after {
     z-index: -1; /* above header but below the text */
     background-color: rgb(3, 149, 207);
     clip-path: polygon( 0 0 , 100% 0 , 100% 30% , 0 70%); /* 4 point, x1 y1 , x2 y2 */
+}
+
+.about-me-image {
+    max-width: 350px;
+    object-fit: cover;
+}
+
+.about-me-container {
+    padding: 3%;
+    background-color: rgb(235, 239, 239);
+}
+
+.about-me-container h2 {
+    font-size: 40px;
+}
+
+.about-me-container p {
+    font-size: 20px;
+}
+
+.about-me-link {
+    display: flex;
+    justify-content: end;
+    gap: 10px;
+}
+
+.about-me-link svg {
+    width: 25px;
 }
 
 main {
