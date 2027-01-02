@@ -68,6 +68,7 @@ header::after {
     background-color: rgb(235, 239, 239);
 }
 
+/* tablet */
 @media screen and ( 500px <= width <= 1000px) {
     header {
         display: block; /* in order to use float */
@@ -88,6 +89,22 @@ header::after {
     /* move the text down and left instead of moving the image, otherwise the image will out of the page */
     .about-me-container {
         margin: 5rem 5rem 0rem 5rem;/*rem breaks coupling*/
+    }
+}
+
+/* mobile */
+@media screen and (width < 500px) {
+    header {
+        flex-direction: column;
+    }
+    
+    .about-me-image-container {
+        width: 80%; /*make the image larger to occupy the width*/
+        margin : 2rem; /*separate the image from text*/
+    }
+
+    .about-me-container h2 {
+        text-align: center;
     }
 }
 
