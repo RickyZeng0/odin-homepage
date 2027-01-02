@@ -34,6 +34,10 @@ header::after {
 }
 
 .about-me-image-container {
+    /* should modify the flex item - the parent but not the child img */
+    flex : 0 1 30%; /*flex item use basis rather than width, basis start from 30%, here shink no use as sum of item width smaller than container */
+    max-width: 350px;
+    min-width: 200px; /* min shinking size for flex item , for the font on image*/
     position: relative; /* for the div child to locate its position within it */
 }
 
@@ -49,11 +53,16 @@ header::after {
 }
 
 .about-me-image {
-    max-width: 350px;
-    object-fit: cover;
+    /* if width and height both defualt/auto, then display the original size which is supper bug */
+    /* make image follow its container's width, otherwise container shink but image won't if image itself has max witdth*/
+    width: 100%; 
+    height: auto; /* maintain the aspect ratio*/
 }
 
 .about-me-container {
+    /* otherwise basis default is auto - content size , which is wide and cause the image to shrink to its min size*/
+    /* start with 0 and then grow to occupt all the remaining space as image contain don't grow */
+    flex: 1 1 0; 
     padding: 3%;
     background-color: rgb(235, 239, 239);
 }
