@@ -35,7 +35,8 @@ header::after {
 
 .about-me-image-container {
     /* should modify the flex item - the parent but not the child img */
-    flex : 0 1 30%; /*flex item use basis rather than width, basis start from 30%, here shink no use as sum of item width smaller than container */
+    flex : 0 1 auto; /*flex item use basis rather than width, basis start from 30%, here shink no use as sum of item width smaller than container */
+    width: 30%; /*flex basis with auto here, so can use width when display block is used later*/
     max-width: 350px;
     min-width: 200px; /* min shinking size for flex item , for the font on image*/
     position: relative; /* for the div child to locate its position within it */
@@ -65,6 +66,29 @@ header::after {
     flex: 1 1 0; 
     padding: 3%;
     background-color: rgb(235, 239, 239);
+}
+
+@media screen and ( 500px <= width <= 1000px) {
+    header {
+        display: block; /* in order to use float */
+    }
+
+    .about-me-image-container {
+        float: left; /* left top corner of the container and text wrap around it */
+        margin : 0rem 2rem 2rem 0rem; /* push away the text*/
+    }
+
+    /* move the caption to the top */
+    .about-me-image-container div {
+        color : white;
+        top : 5% ;
+        left : 120%;
+    }
+
+    /* move the text down and left instead of moving the image, otherwise the image will out of the page */
+    .about-me-container {
+        margin: 5rem 5rem 0rem 5rem;/*rem breaks coupling*/
+    }
 }
 
 .about-me-container h2 {
